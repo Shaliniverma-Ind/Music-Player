@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Music Player</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <!-- Sidebar: Playlist & Search -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Aura</h2>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+            
+            <div class="search-container">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search tracks...">
+            </div>
+
+            <div class="upload-container">
+                <label for="file-upload" class="upload-btn">
+                    <i class="fa-solid fa-cloud-upload-alt"></i> Upload Music
+                </label>
+                <input type="file" id="file-upload" accept="audio/*" multiple>
+            </div>
+
+            <div class="playlist-header">
+                <h3>Your Playlist</h3>
+                <span id="track-count">0 tracks</span>
+            </div>
+            
+            <ul id="playlist" class="playlist">
+                <!-- Tracks injected here -->
+                <li class="empty-state">Upload some music to get started</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content: Player -->
+        <main class="player-container">
+            <div class="album-art-container">
+                <div class="album-art">
+                    <i class="fa-solid fa-music"></i>
+                </div>
+            </div>
+
+            <div class="track-info">
+                <h1 id="current-title">No Track Selected</h1>
+                <p id="current-artist">Unknown Artist</p>
+            </div>
+
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <input type="range" id="progress-bar" value="0" min="0" max="100" step="1">
+                <span id="total-duration">0:00</span>
+            </div>
+
+            <div class="controls">
+                <button id="prev-btn" class="icon-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button id="play-btn" class="play-btn"><i class="fa-solid fa-play"></i></button>
+                <button id="next-btn" class="icon-btn"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+
+            <div class="volume-container">
+                <i class="fa-solid fa-volume-high" id="volume-icon"></i>
+                <input type="range" id="volume-bar" value="100" min="0" max="100" step="1">
+            </div>
+
+            <audio id="audio-element"></audio>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
